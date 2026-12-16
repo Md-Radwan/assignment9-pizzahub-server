@@ -20,6 +20,18 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
   trustedOrigins: [process.env.CLIENT_URL],
+  // Frontend and API are on different sites in production
+  // (*-client.vercel.app -> *-server.vercel.app), so the default
+  // SameSite=Lax session cookie is never sent on cross-site fetch requests
+  // and the dashboard instantly bounces back to /login. Cross-site cookies
+  // require SameSite=None + Secure (HTTPS in production; localhost is a
+  // secure context in browsers, so local dev keeps working too).
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+    },
+  },
   database: mongodbAdapter(authDb, { client: mongoClient }),
   emailAndPassword: {
     enabled: true,
