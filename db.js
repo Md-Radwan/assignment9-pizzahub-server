@@ -10,7 +10,7 @@ const dbName = process.env.MONGODB_DB || "assignPizzaHub";
 export const mongoClient = new MongoClient(uri, {
   maxPoolSize: 10,
   minPoolSize: 0,
-  serverSelectionTimeoutMS: 10000,
+  serverSelectionTimeoutMS: 5000,
 });
 
 let connectPromise = null;

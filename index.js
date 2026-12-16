@@ -56,10 +56,11 @@ app.use((err, _req, res, _next) => {
   return sendError(res, err);
 });
 
-ensureIndexes().then(() => {
-  app.listen(port, () => {
-    console.log(`PizzaHub API listening on port ${port}`);
-  });
+// Listen immediately (also required by Vercel's Node runtime, which invokes
+// the exported app); index creation runs in the background and is cached.
+ensureIndexes();
+app.listen(port, () => {
+  console.log(`PizzaHub API listening on port ${port}`);
 });
 
 
